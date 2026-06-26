@@ -1,0 +1,13 @@
+{
+  "Author": "a cat",
+  "Name": "Falooping",
+  "Punchline": "Hunt notifications via Faloop!",
+  "Description": "Hunt notifications via Faloop!\n\nFalooping is not associated with or sanctioned by Faloop! or its creator.",
+  "ApplicableVersion": "any",
+  "Tags": [
+    "hunt",
+    "tracker",
+    "sonar"
+  ],
+  "IconUrl": "https://raw.githubusercontent.com/helpful-fox-senko-san/Falooping/master/icon.png"
+}
