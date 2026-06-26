@@ -1,0 +1,31 @@
+# Regular S rank
+{"type":"mob","subType":"report","data":{"action":"spawn","id":{"mobId":"ihnuxokiy","worldId":"brynhildr"},"data":{"zoneId2":"kozamauka","zonePoiIds":[1184],"timestamp":"2026-06-26T08:45:51.172Z","reporters":[{"id":1234,"name":"xxx"}],"isScheduled":false,"scheduleDelay":null,"window":1,"stage":null}}}
+{"type":"mob","subType":"report","data":{"action":"death","id":{"mobId":"ihnuxokiy","worldId":"brynhildr"},"data":{"num":1,"startedAt":"2026-06-26T08:52:09.030Z","prevStartedAt":"2026-06-20T08:50:35.740Z"}}}
+
+# Revoked spawn
+{"type":"mob","subType":"report","data":{"action":"spawn","id":{"mobId":"gamma","worldId":"zurvan"},"data":{"zoneId2":"yanxia","zonePoiIds":[802],"timestamp":"2026-06-26T10:03:06.986Z","window":1,"stage":null}}}
+{"type":"mob","subType":"report","data":{"action":"spawn_false","id":{"mobId":"gamma","worldId":"zurvan"}}}
+
+# Scheduled spawn with location available
+{"type":"mob","subType":"report","data":{"action":"spawn","id":{"mobId":"laideronnette","worldId":"malboro"},"data":{"zoneId2":"central_shroud","zonePoiIds":[321],"timestamp":"2026-06-26T09:14:24.614Z","reporters":[{"id":1234,"name":"xxx"}],"isScheduled":true,"window":1,"stage":null}}}
+{"type":"mob","subType":"report","data":{"action":"spawn_release","id":{"mobId":"laideronnette","worldId":"malboro"},"data":{"timestamp":1782465268116}}}
+{"type":"mob","subType":"report","data":{"action":"death","id":{"mobId":"laideronnette","worldId":"malboro"},"data":{"num":1,"startedAt":"2026-06-26T09:19:21.483Z","prevStartedAt":"2026-06-22T16:05:45.473Z"}}}
+
+# Death marked without spawn
+{"type":"mob","subType":"report","data":{"action":"death","id":{"mobId":"bone_crawler","worldId":"malboro"},"data":{"num":1,"startedAt":"2026-06-26T09:01:53.869Z","prevStartedAt":"2026-06-19T14:22:05.854Z"}}}
+
+# Spawn with location specified before release
+{"type":"mob","subType":"report","data":{"action":"spawn","id":{"mobId":"bone_crawler","worldId":"mateus"},"data":{"zoneId2":"the_peaks","location":null,"timestamp":"2026-06-26T09:05:48.285Z","reporters":[{"id":1234,"name":"xxx"}],"isScheduled":true,"window":1,"stage":null}}}
+{"type":"mob","subType":"report","data":{"action":"spawn_location","id":{"mobId":"bone_crawler","worldId":"mateus"},"data":{"zonePoiId":826}}}
+{"type":"mob","subType":"report","data":{"action":"spawn_release","id":{"mobId":"bone_crawler","worldId":"mateus"},"data":{"timestamp":1782464806934}}}
+{"type":"mob","subType":"report","data":{"action":"death","id":{"mobId":"bone_crawler","worldId":"mateus"},"data":{"num":1,"startedAt":"2026-06-26T09:10:45.649Z","prevStartedAt":"2026-06-19T13:17:57.302Z"}}}
+
+# S rank into SS rank event
+{"type":"mob","subType":"report","data":{"action":"spawn","id":{"mobId":"the_forecaster","worldId":"mateus"},"data":{"zoneId2":"living_memory","zonePoiIds":[1266],"timestamp":"2026-06-26T07:46:04.002Z","reporters":[{"id":1234,"name":"xxx"}],"isScheduled":false,"scheduleDelay":null,"window":1,"stage":null}}}
+{"type":"mob","subType":"report","data":{"action":"death","id":{"mobId":"the_forecaster","worldId":"mateus"},"data":{"num":1,"startedAt":"2026-06-26T07:52:08.349Z","prevStartedAt":"2026-06-22T20:59:06.226Z"}}}
+{"type":"mob","subType":"report","data":{"action":"spawn","id":{"mobId":"arch_aethereater","worldId":"mateus","zoneId":"living_memory","phaseNum":1},"data":{"zoneId2":"living_memory","zonePoiIds":[1268,1269,1270,1271],"timestamp":"2026-06-26T07:52:08.423Z","window":1,"stage":1}}}
+{"type":"mob","subType":"report","data":{"action":"spawn_progress","id":{"mobId":"arch_aethereater","worldId":"mateus","zoneId":"living_memory","phaseNum":2},"data":{"stage":2,"timestamp":"2026-06-26T07:54:26.608Z"}}}
+{"type":"mob","subType":"report","data":{"action":"death","id":{"mobId":"arch_aethereater","worldId":"mateus","zoneId":"living_memory","phaseNum":2},"data":{"num":1,"startedAt":"2026-06-26T07:56:24.012Z","prevStartedAt":"2026-06-19T07:30:20.155Z"}}}
+
+# FATE spawned
+{"type":"mob","subType":"report","data":{"action":"spawn","id":{"mobId":"chi","worldId":"sephirot"},"data":{"zoneId2":"ultima_thule","zonePoiIds":[1132],"timestamp":"2026-06-26T09:56:56.504Z","reporters":[{"id":1234,"name":"xxx"}],"window":1,"stage":null}}}

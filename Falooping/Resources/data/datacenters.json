@@ -1,0 +1,63 @@
+{
+  "aether": {
+    "id": "aether",
+    "name": "Aether",
+    "region": "NA"
+  },
+  "chaos": {
+    "id": "chaos",
+    "name": "Chaos",
+    "region": "EU"
+  },
+  "crystal": {
+    "id": "crystal",
+    "name": "Crystal",
+    "region": "NA"
+  },
+  "dynamis": {
+    "id": "dynamis",
+    "name": "Dynamis",
+    "region": "NA"
+  },
+  "elemental": {
+    "id": "elemental",
+    "name": "Elemental",
+    "region": "JP"
+  },
+  "gaia": {
+    "id": "gaia",
+    "name": "Gaia",
+    "region": "JP"
+  },
+  "light": {
+    "id": "light",
+    "name": "Light",
+    "region": "EU"
+  },
+  "primal": {
+    "id": "primal",
+    "name": "Primal",
+    "region": "NA"
+  },
+  "mana": {
+    "id": "mana",
+    "name": "Mana",
+    "region": "JP"
+  },
+  "materia": {
+    "id": "materia",
+    "name": "Materia",
+    "region": "OCE"
+  },
+  "meteor": {
+    "id": "meteor",
+    "name": "Meteor",
+    "region": "JP"
+  },
+  "shadow": {
+    "id": "shadow",
+    "name": "Shadow",
+    "region": "EU",
+    "inactive": true
+  }
+}

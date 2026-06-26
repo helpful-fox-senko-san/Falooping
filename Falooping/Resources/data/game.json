@@ -1,0 +1,145 @@
+{
+  "zones": {
+    "amh_araeng": {
+      "id": 815
+    },
+    "azys_lla": {
+      "id": 402
+    },
+    "central_shroud": {
+      "id": 148
+    },
+    "central_thanalan": {
+      "id": 141
+    },
+    "coerthas_central_highlands": {
+      "id": 155
+    },
+    "coerthas_western_highlands": {
+      "id": 397
+    },
+    "east_shroud": {
+      "id": 152
+    },
+    "eastern_la_noscea": {
+      "id": 137
+    },
+    "eastern_thanalan": {
+      "id": 145
+    },
+    "elpis": {
+      "id": 961
+    },
+    "garlemald": {
+      "id": 958
+    },
+    "heritage_found": {
+      "id": 1191
+    },
+    "il_mheg": {
+      "id": 816
+    },
+    "kholusia": {
+      "id": 814
+    },
+    "kozamauka": {
+      "id": 1188
+    },
+    "labyrinthos": {
+      "id": 956
+    },
+    "lakeland": {
+      "id": 813
+    },
+    "living_memory": {
+      "id": 1192
+    },
+    "lower_la_noscea": {
+      "id": 135
+    },
+    "mare_lamentorum": {
+      "id": 959
+    },
+    "middle_la_noscea": {
+      "id": 134
+    },
+    "mor_dhona": {
+      "id": 156
+    },
+    "north_shroud": {
+      "id": 154
+    },
+    "northern_thanalan": {
+      "id": 147
+    },
+    "outer_la_noscea": {
+      "id": 180
+    },
+    "shaaloani": {
+      "id": 1190
+    },
+    "south_shroud": {
+      "id": 153
+    },
+    "southern_thanalan": {
+      "id": 146
+    },
+    "thavnair": {
+      "id": 957
+    },
+    "the_azim_steppe": {
+      "id": 622
+    },
+    "the_churning_mists": {
+      "id": 400
+    },
+    "the_dravanian_forelands": {
+      "id": 398
+    },
+    "the_dravanian_hinterlands": {
+      "id": 399
+    },
+    "the_fringes": {
+      "id": 612
+    },
+    "the_lochs": {
+      "id": 621
+    },
+    "the_peaks": {
+      "id": 620
+    },
+    "the_raktika_greatwood": {
+      "id": 817
+    },
+    "the_ruby_sea": {
+      "id": 613
+    },
+    "the_sea_of_clouds": {
+      "id": 401
+    },
+    "the_tempest": {
+      "id": 818
+    },
+    "ultima_thule": {
+      "id": 960
+    },
+    "upper_la_noscea": {
+      "id": 139
+    },
+    "urqopacha": {
+      "id": 1187
+    },
+    "western_la_noscea": {
+      "id": 138
+    },
+    "western_thanalan": {
+      "id": 140
+    },
+    "yak_tel": {
+      "id": 1189
+    },
+    "yanxia": {
+      "id": 614
+    }
+  }
+}

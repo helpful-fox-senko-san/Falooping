@@ -1,0 +1,50 @@
+{
+  "a_realm_reborn": {
+    "id": "a_realm_reborn",
+    "name": {
+      "en": "A Realm Reborn",
+      "ja": "\u65b0\u751f\u30a8\u30aa\u30eb\u30bc\u30a2"
+    },
+    "version": 2
+  },
+  "dawntrail": {
+    "id": "dawntrail",
+    "name": {
+      "en": "Dawntrail",
+      "ja": "\u9ec4\u91d1\u306e\u30ec\u30ac\u30b7\u30fc"
+    },
+    "version": 7
+  },
+  "endwalker": {
+    "id": "endwalker",
+    "name": {
+      "en": "Endwalker",
+      "ja": "\u6681\u6708\u306e\u30d5\u30a3\u30ca\u30fc\u30ec"
+    },
+    "version": 6
+  },
+  "heavensward": {
+    "id": "heavensward",
+    "name": {
+      "en": "Heavensward",
+      "ja": "\u84bc\u5929\u306e\u30a4\u30b7\u30e5\u30ac\u30eb\u30c9"
+    },
+    "version": 3
+  },
+  "shadowbringers": {
+    "id": "shadowbringers",
+    "name": {
+      "en": "Shadowbringers",
+      "ja": "\u6f06\u9ed2\u306e\u30f4\u30a3\u30e9\u30f3\u30ba"
+    },
+    "version": 5
+  },
+  "stormblood": {
+    "id": "stormblood",
+    "name": {
+      "en": "Stormblood",
+      "ja": "\u7d05\u84ee\u306e\u30ea\u30d9\u30ec\u30fc\u30bf\u30fc"
+    },
+    "version": 4
+  }
+}

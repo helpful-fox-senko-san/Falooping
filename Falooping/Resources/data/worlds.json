@@ -1,0 +1,475 @@
+{
+  "adamantoise": {
+    "id": "adamantoise",
+    "name": "Adamantoise",
+    "dataCenterId": "aether"
+  },
+  "aegis": {
+    "id": "aegis",
+    "name": "Aegis",
+    "dataCenterId": "elemental"
+  },
+  "alexander": {
+    "id": "alexander",
+    "name": "Alexander",
+    "dataCenterId": "gaia"
+  },
+  "alpha": {
+    "id": "alpha",
+    "name": "Alpha",
+    "dataCenterId": "light"
+  },
+  "anima": {
+    "id": "anima",
+    "name": "Anima",
+    "dataCenterId": "mana"
+  },
+  "asura": {
+    "id": "asura",
+    "name": "Asura",
+    "dataCenterId": "mana"
+  },
+  "atomos": {
+    "id": "atomos",
+    "name": "Atomos",
+    "dataCenterId": "elemental"
+  },
+  "bahamut": {
+    "id": "bahamut",
+    "name": "Bahamut",
+    "dataCenterId": "gaia"
+  },
+  "balmung": {
+    "id": "balmung",
+    "name": "Balmung",
+    "dataCenterId": "crystal"
+  },
+  "behemoth": {
+    "id": "behemoth",
+    "name": "Behemoth",
+    "dataCenterId": "primal"
+  },
+  "belias": {
+    "id": "belias",
+    "name": "Belias",
+    "dataCenterId": "meteor"
+  },
+  "bismarck": {
+    "id": "bismarck",
+    "name": "Bismarck",
+    "dataCenterId": "materia"
+  },
+  "brynhildr": {
+    "id": "brynhildr",
+    "name": "Brynhildr",
+    "dataCenterId": "crystal"
+  },
+  "cactuar": {
+    "id": "cactuar",
+    "name": "Cactuar",
+    "dataCenterId": "aether"
+  },
+  "carbuncle": {
+    "id": "carbuncle",
+    "name": "Carbuncle",
+    "dataCenterId": "elemental"
+  },
+  "cerberus": {
+    "id": "cerberus",
+    "name": "Cerberus",
+    "dataCenterId": "chaos"
+  },
+  "chocobo": {
+    "id": "chocobo",
+    "name": "Chocobo",
+    "dataCenterId": "mana"
+  },
+  "coeurl": {
+    "id": "coeurl",
+    "name": "Coeurl",
+    "dataCenterId": "crystal"
+  },
+  "cuchulainn": {
+    "id": "cuchulainn",
+    "name": "Cuchulainn",
+    "dataCenterId": "dynamis"
+  },
+  "diabolos": {
+    "id": "diabolos",
+    "name": "Diabolos",
+    "dataCenterId": "crystal"
+  },
+  "durandal": {
+    "id": "durandal",
+    "name": "Durandal",
+    "dataCenterId": "gaia"
+  },
+  "eden": {
+    "id": "eden",
+    "name": "Eden",
+    "dataCenterId": "shadow",
+    "inactive": true
+  },
+  "excalibur": {
+    "id": "excalibur",
+    "name": "Excalibur",
+    "dataCenterId": "primal"
+  },
+  "exodus": {
+    "id": "exodus",
+    "name": "Exodus",
+    "dataCenterId": "primal"
+  },
+  "faerie": {
+    "id": "faerie",
+    "name": "Faerie",
+    "dataCenterId": "aether"
+  },
+  "famfrit": {
+    "id": "famfrit",
+    "name": "Famfrit",
+    "dataCenterId": "primal"
+  },
+  "fenrir": {
+    "id": "fenrir",
+    "name": "Fenrir",
+    "dataCenterId": "gaia"
+  },
+  "garuda": {
+    "id": "garuda",
+    "name": "Garuda",
+    "dataCenterId": "elemental"
+  },
+  "gilgamesh": {
+    "id": "gilgamesh",
+    "name": "Gilgamesh",
+    "dataCenterId": "aether"
+  },
+  "goblin": {
+    "id": "goblin",
+    "name": "Goblin",
+    "dataCenterId": "crystal"
+  },
+  "golem": {
+    "id": "golem",
+    "name": "Golem",
+    "dataCenterId": "dynamis"
+  },
+  "gungnir": {
+    "id": "gungnir",
+    "name": "Gungnir",
+    "dataCenterId": "elemental"
+  },
+  "hades": {
+    "id": "hades",
+    "name": "Hades",
+    "dataCenterId": "mana"
+  },
+  "halicarnassus": {
+    "id": "halicarnassus",
+    "name": "Halicarnassus",
+    "dataCenterId": "dynamis"
+  },
+  "hyperion": {
+    "id": "hyperion",
+    "name": "Hyperion",
+    "dataCenterId": "primal"
+  },
+  "ifrit": {
+    "id": "ifrit",
+    "name": "Ifrit",
+    "dataCenterId": "gaia"
+  },
+  "innocence": {
+    "id": "innocence",
+    "name": "Innocence",
+    "dataCenterId": "shadow",
+    "inactive": true
+  },
+  "ixion": {
+    "id": "ixion",
+    "name": "Ixion",
+    "dataCenterId": "mana"
+  },
+  "jenova": {
+    "id": "jenova",
+    "name": "Jenova",
+    "dataCenterId": "aether"
+  },
+  "kraken": {
+    "id": "kraken",
+    "name": "Kraken",
+    "dataCenterId": "dynamis"
+  },
+  "kujata": {
+    "id": "kujata",
+    "name": "Kujata",
+    "dataCenterId": "elemental"
+  },
+  "lakshmi": {
+    "id": "lakshmi",
+    "name": "Lakshmi",
+    "dataCenterId": "shadow",
+    "inactive": true
+  },
+  "lamia": {
+    "id": "lamia",
+    "name": "Lamia",
+    "dataCenterId": "primal"
+  },
+  "leviathan": {
+    "id": "leviathan",
+    "name": "Leviathan",
+    "dataCenterId": "primal"
+  },
+  "lich": {
+    "id": "lich",
+    "name": "Lich",
+    "dataCenterId": "light"
+  },
+  "louisoix": {
+    "id": "louisoix",
+    "name": "Louisoix",
+    "dataCenterId": "chaos"
+  },
+  "maduin": {
+    "id": "maduin",
+    "name": "Maduin",
+    "dataCenterId": "dynamis"
+  },
+  "malboro": {
+    "id": "malboro",
+    "name": "Malboro",
+    "dataCenterId": "crystal"
+  },
+  "mandragora": {
+    "id": "mandragora",
+    "name": "Mandragora",
+    "dataCenterId": "meteor"
+  },
+  "marilith": {
+    "id": "marilith",
+    "name": "Marilith",
+    "dataCenterId": "dynamis"
+  },
+  "masamune": {
+    "id": "masamune",
+    "name": "Masamune",
+    "dataCenterId": "mana"
+  },
+  "mateus": {
+    "id": "mateus",
+    "name": "Mateus",
+    "dataCenterId": "crystal"
+  },
+  "midgardsormr": {
+    "id": "midgardsormr",
+    "name": "Midgardsormr",
+    "dataCenterId": "aether"
+  },
+  "moogle": {
+    "id": "moogle",
+    "name": "Moogle",
+    "dataCenterId": "chaos"
+  },
+  "odin": {
+    "id": "odin",
+    "name": "Odin",
+    "dataCenterId": "light"
+  },
+  "omega": {
+    "id": "omega",
+    "name": "Omega",
+    "dataCenterId": "chaos"
+  },
+  "pandaemonium": {
+    "id": "pandaemonium",
+    "name": "Pandaemonium",
+    "dataCenterId": "mana"
+  },
+  "phantom": {
+    "id": "phantom",
+    "name": "Phantom",
+    "dataCenterId": "chaos"
+  },
+  "pixie": {
+    "id": "pixie",
+    "name": "Pixie",
+    "dataCenterId": "shadow",
+    "inactive": true
+  },
+  "phoenix": {
+    "id": "phoenix",
+    "name": "Phoenix",
+    "dataCenterId": "light"
+  },
+  "rafflesia": {
+    "id": "rafflesia",
+    "name": "Rafflesia",
+    "dataCenterId": "dynamis"
+  },
+  "ragnarok": {
+    "id": "ragnarok",
+    "name": "Ragnarok",
+    "dataCenterId": "chaos"
+  },
+  "raiden": {
+    "id": "raiden",
+    "name": "Raiden",
+    "dataCenterId": "light"
+  },
+  "ramuh": {
+    "id": "ramuh",
+    "name": "Ramuh",
+    "dataCenterId": "meteor"
+  },
+  "ravana": {
+    "id": "ravana",
+    "name": "Ravana",
+    "dataCenterId": "materia"
+  },
+  "ridill": {
+    "id": "ridill",
+    "name": "Ridill",
+    "dataCenterId": "gaia"
+  },
+  "sagittarius": {
+    "id": "sagittarius",
+    "name": "Sagittarius",
+    "dataCenterId": "chaos"
+  },
+  "sargatanas": {
+    "id": "sargatanas",
+    "name": "Sargatanas",
+    "dataCenterId": "aether"
+  },
+  "sephirot": {
+    "id": "sephirot",
+    "name": "Sephirot",
+    "dataCenterId": "materia"
+  },
+  "seraph": {
+    "id": "seraph",
+    "name": "Seraph",
+    "dataCenterId": "dynamis"
+  },
+  "shinryu": {
+    "id": "shinryu",
+    "name": "Shinryu",
+    "dataCenterId": "meteor"
+  },
+  "shiva": {
+    "id": "shiva",
+    "name": "Shiva",
+    "dataCenterId": "light"
+  },
+  "siren": {
+    "id": "siren",
+    "name": "Siren",
+    "dataCenterId": "aether"
+  },
+  "sophia": {
+    "id": "sophia",
+    "name": "Sophia",
+    "dataCenterId": "materia"
+  },
+  "spriggan": {
+    "id": "spriggan",
+    "name": "Spriggan",
+    "dataCenterId": "chaos"
+  },
+  "syldra": {
+    "id": "syldra",
+    "name": "Syldra",
+    "dataCenterId": "shadow",
+    "inactive": true
+  },
+  "tiamat": {
+    "id": "tiamat",
+    "name": "Tiamat",
+    "dataCenterId": "gaia"
+  },
+  "titan": {
+    "id": "titan",
+    "name": "Titan",
+    "dataCenterId": "mana"
+  },
+  "titania": {
+    "id": "titania",
+    "name": "Titania",
+    "dataCenterId": "shadow",
+    "inactive": true
+  },
+  "tonberry": {
+    "id": "tonberry",
+    "name": "Tonberry",
+    "dataCenterId": "elemental"
+  },
+  "twintania": {
+    "id": "twintania",
+    "name": "Twintania",
+    "dataCenterId": "light"
+  },
+  "tycoon": {
+    "id": "tycoon",
+    "name": "Tycoon",
+    "dataCenterId": "shadow",
+    "inactive": true
+  },
+  "typhon": {
+    "id": "typhon",
+    "name": "Typhon",
+    "dataCenterId": "elemental"
+  },
+  "ultima": {
+    "id": "ultima",
+    "name": "Ultima",
+    "dataCenterId": "gaia"
+  },
+  "ultros": {
+    "id": "ultros",
+    "name": "Ultros",
+    "dataCenterId": "primal"
+  },
+  "unicorn": {
+    "id": "unicorn",
+    "name": "Unicorn",
+    "dataCenterId": "meteor"
+  },
+  "valefor": {
+    "id": "valefor",
+    "name": "Valefor",
+    "dataCenterId": "meteor"
+  },
+  "wyvern": {
+    "id": "wyvern",
+    "name": "Wyvern",
+    "dataCenterId": "shadow",
+    "inactive": true
+  },
+  "yojimbo": {
+    "id": "yojimbo",
+    "name": "Yojimbo",
+    "dataCenterId": "meteor"
+  },
+  "zalera": {
+    "id": "zalera",
+    "name": "Zalera",
+    "dataCenterId": "crystal"
+  },
+  "zeromus": {
+    "id": "zeromus",
+    "name": "Zeromus",
+    "dataCenterId": "meteor"
+  },
+  "zodiark": {
+    "id": "zodiark",
+    "name": "Zodiark",
+    "dataCenterId": "light"
+  },
+  "zurvan": {
+    "id": "zurvan",
+    "name": "Zurvan",
+    "dataCenterId": "materia"
+  }
+}
