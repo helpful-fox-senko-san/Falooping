@@ -169,6 +169,7 @@ public class SocketEventProcessor
 
         var mobId = id.TryGetProperty("mobId", out var m) ? m.GetString() ?? "" : "";
         var worldId = id.TryGetProperty("worldId", out var w) ? w.GetString() ?? "" : "";
+        if (!IsOurDatacenter(worldId)) return;
         var phaseNum = id.TryGetProperty("phaseNum", out var pn) ? pn.GetInt32() : 0;
 
         var report = new SpawnReport(
@@ -251,6 +252,7 @@ public class SocketEventProcessor
 
         var mobId = id.TryGetProperty("mobId", out var m) ? m.GetString() ?? "" : "";
         var worldId = id.TryGetProperty("worldId", out var w) ? w.GetString() ?? "" : "";
+        if (!IsOurDatacenter(worldId)) return;
 
         var report = new SpawnReport(
             MobId: mobId,
