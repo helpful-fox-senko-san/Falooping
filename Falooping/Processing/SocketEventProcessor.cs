@@ -95,6 +95,7 @@ public class SocketEventProcessor
         var worldId = id.TryGetProperty("worldId", out var w) ? w.GetString() ?? "" : "";
 
         if (!IsOurDatacenter(worldId)) return;
+        if (!_gameData.Mobs.ContainsKey(mobId)) return;
         var zoneId2 = payload.TryGetProperty("zoneId2", out var z2) ? z2.GetString() : null;
 
         var poiIds = payload.ValueKind != JsonValueKind.Undefined && payload.TryGetProperty("zonePoiIds", out var poiArr)
@@ -146,6 +147,7 @@ public class SocketEventProcessor
         var worldId = id.TryGetProperty("worldId", out var w) ? w.GetString() ?? "" : "";
 
         if (!IsOurDatacenter(worldId)) return;
+        if (!_gameData.Mobs.ContainsKey(mobId)) return;
 
         var key = SpawnKey(mobId, worldId);
         if (!_activeSpawns.TryGetValue(key, out var existing))
@@ -170,6 +172,7 @@ public class SocketEventProcessor
         var mobId = id.TryGetProperty("mobId", out var m) ? m.GetString() ?? "" : "";
         var worldId = id.TryGetProperty("worldId", out var w) ? w.GetString() ?? "" : "";
         if (!IsOurDatacenter(worldId)) return;
+        if (!_gameData.Mobs.ContainsKey(mobId)) return;
         var phaseNum = id.TryGetProperty("phaseNum", out var pn) ? pn.GetInt32() : 0;
 
         var report = new SpawnReport(
@@ -199,6 +202,7 @@ public class SocketEventProcessor
         var worldId = id.TryGetProperty("worldId", out var w) ? w.GetString() ?? "" : "";
 
         if (!IsOurDatacenter(worldId)) return;
+        if (!_gameData.Mobs.ContainsKey(mobId)) return;
 
         var phaseNum = id.TryGetProperty("phaseNum", out var pn) ? pn.GetInt32() : 0;
 
@@ -253,6 +257,7 @@ public class SocketEventProcessor
         var mobId = id.TryGetProperty("mobId", out var m) ? m.GetString() ?? "" : "";
         var worldId = id.TryGetProperty("worldId", out var w) ? w.GetString() ?? "" : "";
         if (!IsOurDatacenter(worldId)) return;
+        if (!_gameData.Mobs.ContainsKey(mobId)) return;
 
         var report = new SpawnReport(
             MobId: mobId,
@@ -280,6 +285,7 @@ public class SocketEventProcessor
         var worldId = id.TryGetProperty("worldId", out var w) ? w.GetString() ?? "" : "";
 
         if (!IsOurDatacenter(worldId)) return;
+        if (!_gameData.Mobs.ContainsKey(mobId)) return;
 
         int? zonePoiId = payload.TryGetProperty("zonePoiId", out var pid) ? pid.GetInt32() : null;
 

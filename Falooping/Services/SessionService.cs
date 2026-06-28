@@ -308,6 +308,9 @@ public class SessionService : IDisposable
                 if (string.IsNullOrEmpty(mobId) || string.IsNullOrEmpty(worldId))
                     continue;
 
+                if (!_gameData.Mobs.ContainsKey(mobId))
+                    continue;
+
                 var zoneKey = spawn.TryGetProperty("zoneId2", out var z) ? z.GetString() : null;
 
                 List<int>? poiIds = null;
