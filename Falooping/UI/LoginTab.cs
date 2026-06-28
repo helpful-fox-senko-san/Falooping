@@ -53,6 +53,8 @@ public class LoginTab : ITab
                 _configuration.Disconnected = false;
                 if (_username.Length > 0 && _password.Length > 0)
                 {
+                    if (_username != _configuration.Username || _password != _configuration.Password)
+                        _configuration.SessionId = null;
                     _configuration.Username = _username;
                     _configuration.Password = _password;
                 }
