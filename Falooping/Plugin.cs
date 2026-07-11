@@ -106,14 +106,14 @@ public sealed class Plugin : IDalamudPlugin, ICredentialProvider, ISessionStore
         SessionService.NotifyDatacenterChanged();
     }
 
-    public static ConcurrentDictionary<string, ActiveSpawnInfo> ActiveSpawns { get; }
+    public static readonly ConcurrentDictionary<string, ActiveSpawnInfo> ActiveSpawns
         = new(StringComparer.OrdinalIgnoreCase);
 
     private const string CommandName = "/falooping";
 
     public readonly WindowSystem WindowSystem = new("Falooping");
     public readonly SessionService SessionService;
-    public readonly MainWindow MainWindow;
+    public readonly UI.MainWindow MainWindow;
     public readonly Configuration Configuration;
     public readonly GameData GameData;
     public readonly TestEventService TestEventService;
@@ -144,7 +144,7 @@ public sealed class Plugin : IDalamudPlugin, ICredentialProvider, ISessionStore
         HandleWorldChange();
 
         SessionService = new SessionService(this, this, GameData, Configuration, ActiveSpawns);
-        MainWindow = new MainWindow(SessionService, Configuration, GameData);
+        MainWindow = new UI.MainWindow(SessionService, Configuration, GameData);
 
         WindowSystem.AddWindow(MainWindow);
 

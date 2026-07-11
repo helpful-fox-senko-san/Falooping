@@ -4,9 +4,8 @@ using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Windowing;
 using Falooping.Data;
 using Falooping.Services;
-using Falooping.UI;
 
-namespace Falooping;
+namespace Falooping.UI;
 
 public class MainWindow : Window
 {
@@ -22,7 +21,7 @@ public class MainWindow : Window
             new SettingsTab(configuration),
             new FilterTab(configuration, gameData),
             new ActiveTab(configuration, gameData),
-            new TrackerTab(),
+            // new TrackerTab(),
             new DebugTab(gameData)
         ];
 
