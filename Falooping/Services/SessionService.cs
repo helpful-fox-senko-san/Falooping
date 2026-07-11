@@ -92,7 +92,6 @@ public class SessionService : IDisposable
 
     public void NotifyDatacenterChanged()
     {
-        _ = _socket.DisconnectAsync();
         NotifyCredentialsUpdated();
     }
 
