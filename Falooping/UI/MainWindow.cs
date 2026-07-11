@@ -22,7 +22,7 @@ public class MainWindow : Window
             new SettingsTab(configuration),
             new FilterTab(configuration, gameData),
             new ActiveTab(configuration, gameData),
-            new TrackerTab(),
+            // new TrackerTab(),
             new DebugTab(gameData)
         ];
 
