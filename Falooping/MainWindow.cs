@@ -44,14 +44,7 @@ public class MainWindow : Window
         {
             foreach (var tab in _tabs)
             {
-                var flags = ImGuiTabItemFlags.NoCloseWithMiddleMouseButton;
-
-                if (_selectedTabName == tab.Name)
-                    flags |= ImGuiTabItemFlags.SetSelected;
-
-                var open = true;
-
-                if (ImGui.BeginTabItem(tab.Name, ref open, flags))
+                if (ImGui.BeginTabItem(tab.Name))
                 {
                     _selectedTabName = null;
                     tab.Draw();
