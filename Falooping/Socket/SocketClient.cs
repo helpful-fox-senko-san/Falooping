@@ -32,7 +32,8 @@ public class SocketClient : IDisposable
         _socket = new SocketIO(new Uri(BaseUrl), new SocketIOOptions
         {
             Path = "/comms/socket.io",
-            Auth = new { sessionid = sessionId },
+            EIO = SocketIOClient.Common.EngineIO.V4,
+            Auth = new{ sessionid = sessionId },
             Reconnection = false,
         });
 
@@ -55,7 +56,10 @@ public class SocketClient : IDisposable
             return Task.CompletedTask;
         });
 
+        Notification.Trace(TraceType.Network, "Connecting to socket.io");
         await _socket.ConnectAsync();
+        if (_socket.Connected)
+            Notification.Trace(TraceType.Network, "Connected to socket.io");
     }
 
     public Task WaitForCloseAsync() =>

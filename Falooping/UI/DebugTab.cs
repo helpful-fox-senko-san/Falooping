@@ -71,12 +71,28 @@ public class DebugTab : ITab
 
         if (ImGui.BeginTabBar("##DebugSubTabs"))
         {
+            DrawStatusInfo();
             DrawWorldsTable(tableFlags);
             DrawZonesTable(tableFlags);
             DrawMobsTable(tableFlags);
             DrawPoisTable(tableFlags);
             ImGui.EndTabBar();
         }
+    }
+
+    private void DrawStatusInfo()
+    {
+        if (!ImGui.BeginTabItem("Status")) return;
+
+        ImGui.Text($"IsLoggedIn: {Plugin.IsLoggedIn}");
+        ImGui.Text($"HomeWorld: {Plugin.HomeWorld}");
+        ImGui.Text($"HomeDatacenter: {Plugin.HomeDatacenter}");
+        ImGui.Text($"HomeRegion: {Plugin.HomeRegion}");
+        ImGui.Text($"CurrentWorld: {Plugin.CurrentWorld}");
+        ImGui.Text($"CurrentDatacenter: {Plugin.CurrentDatacenter}");
+        ImGui.Text($"CurrentRegion: {Plugin.CurrentRegion}");
+
+        ImGui.EndTabItem();
     }
 
     private void DrawWorldsTable(ImGuiTableFlags tableFlags)

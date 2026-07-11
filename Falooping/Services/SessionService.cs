@@ -19,6 +19,7 @@ public class SessionService : IDisposable
     private readonly HttpClient _http;
     private readonly Authenticator _authenticator;
     private readonly ICredentialProvider _credentials;
+    private readonly ISessionStore _sessionStore;
     private readonly SocketClient _socket;
     private readonly AppDataProcessor _appProcessor;
     private readonly GameData _gameData;
@@ -35,7 +36,6 @@ public class SessionService : IDisposable
     public ConnectionState State => _state;
 
     public SessionService(
-        TokenProvider tokenProvider,
         ICredentialProvider credentialProvider,
         ISessionStore sessionStore,
         GameData gameData,
@@ -43,6 +43,7 @@ public class SessionService : IDisposable
         IDictionary<string, ActiveSpawnInfo> activeSpawns)
     {
         _credentials = credentialProvider;
+        _sessionStore = sessionStore;
         _http = new HttpClient { BaseAddress = new Uri(BaseUrl) };
         _http.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent",
             "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0");
@@ -53,7 +54,7 @@ public class SessionService : IDisposable
         _gameData = gameData;
         _activeSpawns = activeSpawns;
         var socketProcessor = new SocketEventProcessor(config, gameData, activeSpawns);
-        _authenticator = new Authenticator(_http, credentialProvider, sessionStore, tokenProvider);
+        _authenticator = new Authenticator(_http, credentialProvider, sessionStore);
         _socket = new SocketClient(socketProcessor);
     }
 
@@ -128,8 +129,14 @@ public class SessionService : IDisposable
                 }
 
                 SetState(ConnectionState.FetchingData);
-                await FetchAppDataAsync(ct);
-                await FetchDataCenterDataAsync(ct);
+                bool isLoggedIn = await FetchAppDataAsync(ct);
+
+                if (!isLoggedIn)
+                {
+                    _sessionStore.Save(null);
+                    Notification.Trace(TraceType.Network, "Session is not logged in, clearing saved session");
+                    continue;
+                }
 
                 await SocketLoopAsync(ct);
             }
@@ -138,6 +145,7 @@ public class SessionService : IDisposable
             {
                 SetState(ConnectionState.Error);
                 Notification.Log(NotificationType.ConnectError, $"Unexpected error: {ex.Message}");
+                Notification.Trace(TraceType.Network, "Waiting to retry...");
                 await Task.Delay(10_000, ct);
             }
         }
@@ -147,6 +155,7 @@ public class SessionService : IDisposable
     {
         if (_credentials.Disconnected)
         {
+            Notification.Trace(TraceType.Network, "User requested disconnect - disabling credentials");
             SetState(ConnectionState.Disconnected);
             _credentialsNotified = false;
             await WaitForCredentialsSignalAsync(ct);
@@ -155,6 +164,7 @@ public class SessionService : IDisposable
 
         if (string.IsNullOrEmpty(_credentials.DataCenter))
         {
+            Notification.Trace(TraceType.Network, "No data center selected - disabling credentials");
             SetState(ConnectionState.Disconnected);
             _credentialsNotified = false;
             await WaitForCredentialsSignalAsync(ct);
@@ -241,6 +251,7 @@ public class SessionService : IDisposable
                 {
                     Plugin.Log.Warning("Socket connect failed: {Message}", ex.Message);
                 }
+                Notification.Trace(TraceType.Network, "Waiting to retry...");
                 await Task.Delay(5_000, ct);
                 continue;
             }
@@ -251,26 +262,36 @@ public class SessionService : IDisposable
         }
     }
 
-    private async Task FetchAppDataAsync(CancellationToken ct)
+    private async Task<bool> FetchAppDataAsync(CancellationToken ct)
     {
         try
         {
             var session = _authenticator.Session;
-            if (session == null) return;
+            if (session == null) return false;
+            Notification.Trace(TraceType.Network, "Fetching /api/app");
             var msg = new HttpRequestMessage(HttpMethod.Get, $"/api/app?sessionId={session.Value.sessionId}");
             msg.Headers.Authorization = new AuthenticationHeaderValue("JWT", StripJwtPrefix(session.Value.jwt));
             msg.Headers.TryAddWithoutValidation("Referer", $"{BaseUrl}/");
             var resp = await _http.SendAsync(msg, ct);
 
-            if (resp.IsSuccessStatusCode)
+            if (!resp.IsSuccessStatusCode)
             {
-                using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync(ct));
-                _appProcessor.ProcessAppData(doc.RootElement.GetProperty("data"));
+                Notification.Trace(TraceType.Network, "Request for /api/app failed");
+                return false;
             }
+
+            Notification.Trace(TraceType.Network, "Request for /api/app completed");
+
+            using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync(ct));
+            return doc.RootElement.TryGetProperty("data", out var dataEl)
+                && dataEl.TryGetProperty("session", out var sessionEl)
+                && sessionEl.TryGetProperty("id", out var idEl)
+                && idEl.ValueKind != JsonValueKind.Null;
         }
         catch (Exception ex)
         {
             Notification.Log(NotificationType.ConnectError, $"Failed to fetch app data: {ex.Message}");
+            return false;
         }
     }
 
@@ -282,13 +303,19 @@ public class SessionService : IDisposable
             if (session == null) return;
             var dc = _credentials.DataCenter;
             if (string.IsNullOrEmpty(dc)) return;
+            Notification.Trace(TraceType.Network, $"Fetching /api/app/data-center/{dc}");
             var msg = new HttpRequestMessage(HttpMethod.Get, $"/api/app/data-center/{dc}");
             msg.Headers.Authorization = new AuthenticationHeaderValue("JWT", StripJwtPrefix(session.Value.jwt));
             msg.Headers.TryAddWithoutValidation("Referer", $"{BaseUrl}/");
             var resp = await _http.SendAsync(msg, ct);
 
             if (!resp.IsSuccessStatusCode)
+            {
+                Notification.Trace(TraceType.Network, $"Request for /api/app/data-center/{dc} failed");
                 return;
+            }
+
+            Notification.Trace(TraceType.Network, $"Request for /api/app/data-center/{dc} completed");
 
             using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync(ct));
             var root = doc.RootElement;
@@ -349,6 +376,8 @@ public class SessionService : IDisposable
                     SpawnedAt: spawnedAt
                 );
             }
+
+            Notification.Trace(TraceType.Network, $"Received {_activeSpawns.Count} active spawns");
         }
         catch (Exception ex)
         {

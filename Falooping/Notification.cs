@@ -5,7 +5,7 @@ namespace Falooping;
 
 public enum TraceType
 {
-    AuthStatus,
+    Network,
     StateReceived,
     EventReceived,
     SpawnLocation
@@ -58,7 +58,7 @@ public static class Notification
 {
     public static void Trace(TraceType type, string message)
     {
-        Plugin.Log.Verbose("{type}: {message}", type, message);
+        Plugin.Log.Debug("{type}: {message}", type, message);
     }
 
     public static void Log(NotificationType type, string message)

@@ -143,8 +143,7 @@ public sealed class Plugin : IDalamudPlugin, ICredentialProvider, ISessionStore
 
         HandleWorldChange();
 
-        var tokenProvider = new TokenProvider();
-        SessionService = new SessionService(tokenProvider, this, this, GameData, Configuration, ActiveSpawns);
+        SessionService = new SessionService(this, this, GameData, Configuration, ActiveSpawns);
         MainWindow = new MainWindow(SessionService, Configuration, GameData);
 
         WindowSystem.AddWindow(MainWindow);

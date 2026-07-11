@@ -12,39 +12,21 @@ public class Authenticator
     private readonly HttpClient _http;
     private readonly ICredentialProvider _credentials;
     private readonly ISessionStore _sessionStore;
-    private readonly TokenProvider _tokenProvider;
 
     public (string sessionId, string jwt)? Session { get; private set; }
 
-    public Authenticator(HttpClient http, ICredentialProvider credentials, ISessionStore sessionStore, TokenProvider tokenProvider)
+    public Authenticator(HttpClient http, ICredentialProvider credentials, ISessionStore sessionStore)
     {
         _http = http;
         _credentials = credentials;
         _sessionStore = sessionStore;
-        _tokenProvider = tokenProvider;
     }
 
     public async Task<bool> TryAuthenticateAsync()
     {
         var sessionId = _sessionStore.Load();
-        var jwt = _tokenProvider.Load();
 
-        if (sessionId != null && jwt != null)
-        {
-            if (await TryReuseSessionAsync(sessionId, jwt))
-                return true;
-
-            _sessionStore.Save(null);
-            _tokenProvider.Clear();
-
-            var (newId, newToken) = await RefreshAsync(sessionId);
-            if (newId != null && newToken != null)
-            {
-                SaveSession(newId, newToken);
-                return true;
-            }
-        }
-        else if (sessionId != null)
+        if (sessionId != null)
         {
             var (newId, newToken) = await RefreshAsync(sessionId);
             if (newId != null && newToken != null)
@@ -73,44 +55,22 @@ public class Authenticator
         }
 
         _sessionStore.Save(null);
-        _tokenProvider.Clear();
         Session = null;
         return false;
-    }
-
-    private async Task<bool> TryReuseSessionAsync(string sessionId, string jwt)
-    {
-        var msg = new HttpRequestMessage(HttpMethod.Get, $"/api/app?sessionId={sessionId}");
-        msg.Headers.Authorization = new AuthenticationHeaderValue("JWT", StripJwtPrefix(jwt));
-        msg.Headers.TryAddWithoutValidation("Referer", $"{BaseUrl}/");
-        var resp = await _http.SendAsync(msg);
-
-        if (resp.IsSuccessStatusCode)
-        {
-            Session = (sessionId, jwt);
-            return true;
-        }
-
-        var body = await resp.Content.ReadAsStringAsync();
-        bool is401 = false;
-        try
-        {
-            using var d = JsonDocument.Parse(body);
-            is401 = d.RootElement.TryGetProperty("code", out var c) && c.GetInt32() == 401;
-        }
-        catch { }
-
-        return !is401;
     }
 
     private async Task<(string? id, string? jwt)> RefreshAsync(string? sessionId)
     {
         var body = JsonSerializer.Serialize(new { sessionId });
+        Notification.Trace(TraceType.Network, "Requesting /api/auth/user/refresh");
         var resp = await _http.PostAsync("/api/auth/user/refresh",
             new StringContent(body, MediaTypeHeaderValue.Parse("application/json")));
 
         if (!resp.IsSuccessStatusCode)
+        {
+            Notification.Trace(TraceType.Network, "Request for /api/auth/user/refresh failed");
             return (null, null);
+        }
 
         using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
         var data = doc.RootElement.GetProperty("data");
@@ -118,6 +78,7 @@ public class Authenticator
         var token = data.GetProperty("token").GetString();
         if (id == null || token == null)
             return (null, null);
+        Notification.Trace(TraceType.Network, "Obtained tokens via refresh");
         return (id, token);
     }
 
@@ -143,6 +104,7 @@ public class Authenticator
             sessionId = guestId
         });
 
+        Notification.Trace(TraceType.Network, "Logging in /api/auth/user/login");
         var loginMsg = new HttpRequestMessage(HttpMethod.Post, "/api/auth/user/login")
         {
             Content = new StringContent(loginReq, MediaTypeHeaderValue.Parse("application/json"))
@@ -160,6 +122,7 @@ public class Authenticator
         using var doc = JsonDocument.Parse(await loginResp.Content.ReadAsStringAsync());
         var userSessionId = doc.RootElement.GetProperty("data").GetProperty("sessionId").GetString()!;
         var userToken = doc.RootElement.GetProperty("data").GetProperty("token").GetString()!;
+        Notification.Trace(TraceType.Network, "Obtained tokens via login");
 
         SaveSession(userSessionId, userToken);
         return true;
@@ -169,7 +132,6 @@ public class Authenticator
     {
         Session = (sessionId, jwt);
         _sessionStore.Save(sessionId);
-        _tokenProvider.Save(jwt);
     }
 
     private static string StripJwtPrefix(string token) =>
