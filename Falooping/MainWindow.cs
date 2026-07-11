@@ -19,7 +19,7 @@ public class MainWindow : Window
         _tabs =
         [
             new LoginTab(sessionService, configuration),
-            new SettingsTab(),
+            new SettingsTab(configuration),
             new FilterTab(configuration, gameData),
             new ActiveTab(configuration, gameData),
             new TrackerTab(),

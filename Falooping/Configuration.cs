@@ -19,6 +19,8 @@ public class Configuration : IPluginConfiguration
     public Dictionary<string, FilterScope> SsFilters { get; set; } = new();
     public Dictionary<string, FilterScope> FateFilters { get; set; } = new();
 
+    public bool ReportUntrackedDeaths = false;
+
     public void Save()
     {
         Plugin.PluginInterface.SavePluginConfig(this);

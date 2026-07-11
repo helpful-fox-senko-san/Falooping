@@ -189,7 +189,7 @@ public class SocketEventProcessor
         var wasTracked = _activeSpawns.Remove(key);
 
         Notification.NotifyReport(ReportAction.Death, report);
-        if (wasTracked && ShouldNotify(mobId, worldId))
+        if ((wasTracked || _config.ReportUntrackedDeaths) && ShouldNotify(mobId, worldId))
             PrintChatDeath(ResolveMobName(mobId), ResolveWorldName(worldId));
     }
 
@@ -269,10 +269,10 @@ public class SocketEventProcessor
             Timestamp: timestamp
         );
 
-        _activeSpawns.Remove(SpawnKey(mobId, worldId));
+        var wasTracked = _activeSpawns.Remove(SpawnKey(mobId, worldId));
 
         Notification.NotifyReport(ReportAction.UndoSpawn, report);
-        if (ShouldNotify(mobId, worldId))
+        if (wasTracked && ShouldNotify(mobId, worldId))
             Plugin.PrintChat($"{ResolveMobName(mobId)} did not spawn.", 12, ResolveWorldName(worldId));
     }
 
