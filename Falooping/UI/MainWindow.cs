@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
@@ -9,20 +10,18 @@ namespace Falooping.UI;
 
 public class MainWindow : Window
 {
-    private readonly List<ITab> _tabs;
-    private string? _selectedTabName;
+    private readonly List<Tab> _tabs;
 
     public MainWindow(SessionService sessionService, Configuration configuration, GameData gameData)
         : base("Falooping")
     {
-        _tabs =
-        [
-            new LoginTab(sessionService, configuration),
-            new SettingsTab(configuration),
-            new FilterTab(configuration, gameData),
-            new ActiveTab(configuration, gameData),
-            // new TrackerTab(),
-            new DebugTab(gameData)
+        _tabs = [
+            new("Login", new(() => new LoginTab(sessionService, configuration))),
+            new("Settings", new(() => new SettingsTab(configuration))),
+            new("Filter", new(() => new FilterTab(configuration, gameData))),
+            new("Active", new(() => new ActiveTab(configuration, gameData))),
+            // new("Tracker", new(() => new TrackerTab())),
+            new("Debug", new(() => new DebugTab(gameData)))
         ];
 
         SizeConstraints = new WindowSizeConstraints
@@ -32,10 +31,7 @@ public class MainWindow : Window
         };
     }
 
-    public void OpenTab(string name)
-    {
-        _selectedTabName = name;
-    }
+    private record Tab(string Name, Lazy<ITab> LazyTab);
 
     public override void Draw()
     {
@@ -45,8 +41,7 @@ public class MainWindow : Window
             {
                 if (ImGui.BeginTabItem(tab.Name))
                 {
-                    _selectedTabName = null;
-                    tab.Draw();
+                    tab.LazyTab.Value.Draw();
                     ImGui.EndTabItem();
                 }
             }

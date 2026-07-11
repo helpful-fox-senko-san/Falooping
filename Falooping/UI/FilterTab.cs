@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Dalamud.Bindings.ImGui;
@@ -8,23 +9,57 @@ namespace Falooping.UI;
 
 public class FilterTab : ITab
 {
+    private const string DefaultLanguage = "en";
+    private const string FateRank = "F";
+    private const string SsRank = "SS";
+
+    // Each name maps to an enum entry in FilterScope
     private static readonly string[] ScopeNames = ["None", "Home World", "Home Datacenter", "Home Region"];
 
     private readonly Configuration _config;
-    private readonly GameData _gameData;
-    private readonly HashSet<string> _ssExpansions;
+
+    // Game data never changes, so we build our data once instead of filtering on every frame
+    private sealed record ExpansionRow(string Id, string Name, string SComboId, bool HasSs, string SsComboId);
+    private sealed record FateRow(string Id, string Name, string ExpansionName, string ComboId);
+
+    private readonly List<ExpansionRow> _expansionRows;
+    private readonly List<FateRow> _fateRows;
 
     public string Name => "Filter";
 
     public FilterTab(Configuration config, GameData gameData)
     {
         _config = config;
-        _gameData = gameData;
-        _ssExpansions = _gameData.Mobs.Values
-            .Where(m => m.Rank == "SS")
+
+        var ssExpansions = gameData.Mobs.Values
+            .Where(m => m.Rank == SsRank)
             .Select(m => m.ExpansionId)
             .ToHashSet();
+
+        _expansionRows = gameData.Expansions.Values
+            .OrderBy(e => e.Version)
+            .Select(e => new ExpansionRow(
+                e.Id,
+                e.Name.GetValueOrDefault(DefaultLanguage, e.Id),
+                $"##s_{e.Id}",
+                ssExpansions.Contains(e.Id),
+                $"##ss_{e.Id}"))
+            .ToList();
+
+        _fateRows = gameData.Mobs.Values
+            .Where(m => m.Rank == FateRank)
+            .Select(m => new FateRow(
+                m.Id,
+                m.Name.GetValueOrDefault(DefaultLanguage, m.Id),
+                ResolveExpansionName(gameData, m.ExpansionId),
+                $"##f_{m.Id}"))
+            .OrderBy(r => r.Name, StringComparer.CurrentCultureIgnoreCase)
+            .ToList();
     }
+
+    private static string ResolveExpansionName(GameData gameData, string expansionId) =>
+        gameData.Expansions.GetValueOrDefault(expansionId)?.Name.GetValueOrDefault(DefaultLanguage, expansionId)
+        ?? expansionId;
 
     public void Draw()
     {
@@ -36,7 +71,7 @@ public class FilterTab : ITab
         ImGui.Separator();
         ImGui.Spacing();
 
-        DrawFFilterTable(ref changed);
+        DrawFateFilterTable(ref changed);
 
         if (changed)
             _config.Save();
@@ -44,55 +79,39 @@ public class FilterTab : ITab
 
     private void DrawExpansionFilterTable(ref bool changed)
     {
-        var colCount = _ssExpansions.Count > 0 ? 3 : 2;
-
-        if (!ImGui.BeginTable("##expFilterTable", colCount,
+        if (!ImGui.BeginTable("##expFilterTable", 3,
                 ImGuiTableFlags.BordersV | ImGuiTableFlags.BordersOuterH | ImGuiTableFlags.RowBg))
             return;
 
         ImGui.TableSetupColumn("Expansion", ImGuiTableColumnFlags.WidthStretch);
         ImGui.TableSetupColumn("S Rank", ImGuiTableColumnFlags.WidthFixed, 150);
-
-        if (_ssExpansions.Count > 0)
-            ImGui.TableSetupColumn("SS Rank", ImGuiTableColumnFlags.WidthFixed, 150);
+        ImGui.TableSetupColumn("SS Rank", ImGuiTableColumnFlags.WidthFixed, 150);
 
         ImGui.TableHeadersRow();
 
-        var expansions = _gameData.Expansions.Values
-            .OrderBy(e => e.Version)
-            .ToList();
-
-        foreach (var exp in expansions)
+        foreach (var exp in _expansionRows)
         {
             ImGui.TableNextRow();
-            ImGui.TableNextColumn();
-            ImGui.Text(exp.Name.GetValueOrDefault("en", exp.Id));
 
             ImGui.TableNextColumn();
-            if (DrawScopeCombo($"##s_{exp.Id}", _config.ExpansionFilters, exp.Id))
-                changed = true;
+            ImGui.Text(exp.Name);
 
-            if (_ssExpansions.Count > 0)
-            {
-                ImGui.TableNextColumn();
-                if (_ssExpansions.Contains(exp.Id))
-                {
-                    if (DrawScopeCombo($"##ss_{exp.Id}", _config.SsFilters, exp.Id))
-                        changed = true;
-                }
-                else
-                {
-                    ImGui.Text("—");
-                }
-            }
+            ImGui.TableNextColumn();
+            changed |= DrawScopeCombo(exp.SComboId, _config.ExpansionFilters, exp.Id);
+
+            ImGui.TableNextColumn();
+            if (exp.HasSs)
+                changed |= DrawScopeCombo(exp.SsComboId, _config.SsFilters, exp.Id);
+            else
+                ImGui.Text("—");
         }
 
         ImGui.EndTable();
     }
 
-    private void DrawFFilterTable(ref bool changed)
+    private void DrawFateFilterTable(ref bool changed)
     {
-        if (!ImGui.BeginTable("##fFilterTable", 3,
+        if (!ImGui.BeginTable("##fateFilterTable", 3,
                 ImGuiTableFlags.BordersV | ImGuiTableFlags.BordersOuterH | ImGuiTableFlags.RowBg))
             return;
 
@@ -101,25 +120,18 @@ public class FilterTab : ITab
         ImGui.TableSetupColumn("Filter", ImGuiTableColumnFlags.WidthFixed, 150);
         ImGui.TableHeadersRow();
 
-        var fates = _gameData.Mobs.Values
-            .Where(m => m.Rank == "F")
-            .OrderBy(m => m.Name.GetValueOrDefault("en", m.Id))
-            .ToList();
-
-        foreach (var fate in fates)
+        foreach (var fate in _fateRows)
         {
             ImGui.TableNextRow();
-            ImGui.TableNextColumn();
-            ImGui.Text(fate.Name.GetValueOrDefault("en", fate.Id));
 
             ImGui.TableNextColumn();
-            var expName = _gameData.Expansions.GetValueOrDefault(fate.ExpansionId)?.Name
-                .GetValueOrDefault("en", fate.ExpansionId) ?? fate.ExpansionId;
-            ImGui.Text(expName);
+            ImGui.Text(fate.Name);
 
             ImGui.TableNextColumn();
-            if (DrawScopeCombo($"##f_{fate.Id}", _config.FateFilters, fate.Id))
-                changed = true;
+            ImGui.Text(fate.ExpansionName);
+
+            ImGui.TableNextColumn();
+            changed |= DrawScopeCombo(fate.ComboId, _config.FateFilters, fate.Id);
         }
 
         ImGui.EndTable();

@@ -1,5 +1,5 @@
 using System;
-using System.Linq;
+using System.Collections.Generic;
 using Dalamud.Bindings.ImGui;
 using Falooping.Config;
 using Falooping.Data;
@@ -67,7 +67,7 @@ public class ActiveTab : ITab
                 var minutes = totalSeconds % 3600 / 60;
                 var seconds = totalSeconds % 60;
 
-                var parts2 = new System.Collections.Generic.List<string>();
+                var parts2 = new List<string>();
                 if (hours > 0) parts2.Add($"{hours}h");
                 if (minutes > 0 || hours > 0) parts2.Add($"{minutes}m");
                 parts2.Add($"{seconds}s");

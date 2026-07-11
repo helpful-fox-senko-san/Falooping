@@ -1,8 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
-using System.Numerics;
 using Dalamud.Bindings.ImGui;
-using Dalamud.Game.Text.SeStringHandling;
 using Falooping.Data;
 
 namespace Falooping.UI;
@@ -10,57 +8,50 @@ namespace Falooping.UI;
 public class DebugTab : ITab
 {
     private readonly GameData _gameData;
-    private readonly Dictionary<(string, int), List<string>> _poiMobs;
+
+    // Game data never changes, so we build our data once instead of filtering on every frame
+    private record PoiEntry(string ZoneId, string ZoneName, int PointId, int X, int Y, List<string> Mobs);
+    private readonly List<PoiEntry> _poiEntries;
 
     public string Name => "Debug";
 
     public DebugTab(GameData gameData)
     {
         _gameData = gameData;
-        _poiMobs = BuildPoiMobs();
-    }
 
-    private Dictionary<(string, int), List<string>> BuildPoiMobs()
-    {
-        var lookup = new Dictionary<(string, int), List<string>>();
-
-        foreach (var mob in _gameData.Mobs.Values)
-        {
-            var mobName = mob.Name.GetValueOrDefault("en", mob.Id);
-
-            var isMultiPhaseSs = mob.Rank == "SS"
-                && mob.Windows.Sum(w => w.Phases.Count) >= 2;
-
-            foreach (var zoneId in mob.ZoneIds)
+        var poiMobs = _gameData.Mobs.Values
+            .SelectMany(mob =>
             {
-                foreach (var window in mob.Windows)
-                {
-                    for (var pi = 0; pi < window.Phases.Count; pi++)
-                    {
-                        var phase = window.Phases[pi];
+                var mobName = mob.Name.GetValueOrDefault("en", mob.Id);
+                var isMultiPhaseSs = mob.Rank == "SS"
+                    && mob.Windows.Sum(w => w.Phases.Count) >= 2;
 
-                        if (phase.MobId != null)
-                            continue;
-
-                        var label = isMultiPhaseSs && pi == 0 ? $"{mobName} (minion)" : mobName;
-
-                        foreach (var poiId in phase.ZonePoiIds)
-                        {
-                            var key = (zoneId, poiId);
-                            if (!lookup.TryGetValue(key, out var list))
+                return mob.ZoneIds.SelectMany(zoneId =>
+                    mob.Windows.SelectMany(window =>
+                        window.Phases.Select((phase, pi) => (pi, phase))
+                            .Where(x => x.phase.MobId == null)
+                            .SelectMany(x =>
                             {
-                                list = new List<string>();
-                                lookup[key] = list;
-                            }
-                            if (!list.Contains(label))
-                                list.Add(label);
-                        }
-                    }
-                }
-            }
-        }
+                                var label = isMultiPhaseSs && x.pi == 0
+                                    ? $"{mobName} (minion)"
+                                    : mobName;
+                                return x.phase.ZonePoiIds.Select(
+                                    poiId => (Key: (zoneId, poiId), Label: label));
+                            })));
+            })
+            .GroupBy(x => x.Key)
+            .ToDictionary(g => g.Key, g => g.Select(x => x.Label).Distinct().ToList());
 
-        return lookup;
+        _poiEntries = _gameData.Zones
+            .SelectMany(z => z.Value.MobPoints
+                .Select(p => new PoiEntry(
+                    z.Key,
+                    z.Value.Name.GetValueOrDefault("en", z.Key),
+                    p.Id,
+                    p.X,
+                    p.Y,
+                    poiMobs.GetValueOrDefault((z.Key, p.Id)) ?? [])))
+            .ToList();
     }
 
     public void Draw()
@@ -207,8 +198,6 @@ public class DebugTab : ITab
     {
         if (!ImGui.BeginTabItem("POIs")) return;
 
-        var entries = BuildPoiEntries();
-
         if (ImGui.BeginTable("##PoisTable", 6, tableFlags))
         {
             ImGui.TableSetupScrollFreeze(0, 1);
@@ -220,7 +209,7 @@ public class DebugTab : ITab
             ImGui.TableSetupColumn("Action");
             ImGui.TableHeadersRow();
 
-            foreach (var entry in entries)
+            foreach (var entry in _poiEntries)
             {
                 ImGui.TableNextRow();
                 ImGui.TableNextColumn();
@@ -236,8 +225,8 @@ public class DebugTab : ITab
                 ImGui.Text(entry.Y.ToString());
 
                 ImGui.TableNextColumn();
-                if (_poiMobs.TryGetValue((entry.ZoneId, entry.PointId), out var mobs))
-                    ImGui.Text(string.Join(", ", mobs));
+                if (entry.Mobs.Count > 0)
+                    ImGui.Text(string.Join(", ", entry.Mobs));
                 else
                     ImGui.Text("-");
 
@@ -264,23 +253,4 @@ public class DebugTab : ITab
 
         ImGui.EndTabItem();
     }
-
-    private List<PoiEntry> BuildPoiEntries()
-    {
-        var entries = new List<PoiEntry>();
-
-        foreach (var (zoneKey, zone) in _gameData.Zones)
-        {
-            var zoneName = zone.Name.GetValueOrDefault("en", zoneKey);
-
-            foreach (var point in zone.MobPoints)
-            {
-                entries.Add(new PoiEntry(zoneKey, zoneName, point.Id, point.X, point.Y));
-            }
-        }
-
-        return entries;
-    }
-
-    private record PoiEntry(string ZoneId, string ZoneName, int PointId, int X, int Y);
 }
