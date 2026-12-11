@@ -302,19 +302,20 @@ public class SessionService : IDisposable
             if (session == null) return;
             var dc = _credentials.DataCenter;
             if (string.IsNullOrEmpty(dc)) return;
-            Notification.Trace(TraceType.Network, $"Fetching /api/app/data-center/{dc}");
-            var msg = new HttpRequestMessage(HttpMethod.Get, $"/api/app/data-center/{dc}");
+            var requestUri = $"/api/app/data-center/{dc}?region=true";
+            Notification.Trace(TraceType.Network, $"Fetching {requestUri}");
+            var msg = new HttpRequestMessage(HttpMethod.Get, requestUri);
             msg.Headers.Authorization = new AuthenticationHeaderValue("JWT", StripJwtPrefix(session.Value.jwt));
             msg.Headers.TryAddWithoutValidation("Referer", $"{BaseUrl}/");
             var resp = await _http.SendAsync(msg, ct);
 
             if (!resp.IsSuccessStatusCode)
             {
-                Notification.Trace(TraceType.Network, $"Request for /api/app/data-center/{dc} failed");
+                Notification.Trace(TraceType.Network, $"Request for {requestUri} failed");
                 return;
             }
 
-            Notification.Trace(TraceType.Network, $"Request for /api/app/data-center/{dc} completed");
+            Notification.Trace(TraceType.Network, $"Request for {requestUri} completed");
 
             using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync(ct));
             var root = doc.RootElement;

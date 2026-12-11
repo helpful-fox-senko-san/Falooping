@@ -78,12 +78,20 @@ public class SocketEventProcessor
     private bool ShouldNotify(string mobId, string worldId) =>
         FilterUtil.ShouldDisplay(mobId, worldId, _gameData, _config);
 
-    private bool IsOurDatacenter(string worldId)
+    private bool IsInHomeRegion(string worldId)
     {
         if (string.IsNullOrEmpty(Plugin.HomeDatacenter))
             return false;
-        return _gameData.Worlds.TryGetValue(worldId, out var world)
-            && string.Equals(world.DataCenterId, Plugin.HomeDatacenter, StringComparison.OrdinalIgnoreCase);
+
+        if (!_gameData.Worlds.TryGetValue(worldId, out var world))
+            return false;
+
+        if (string.Equals(world.DataCenterId, Plugin.HomeDatacenter, StringComparison.OrdinalIgnoreCase))
+            return true;
+
+        return !string.IsNullOrEmpty(Plugin.HomeRegion)
+            && _gameData.DataCenters.TryGetValue(world.DataCenterId, out var dc)
+            && string.Equals(dc.Region, Plugin.HomeRegion, StringComparison.OrdinalIgnoreCase);
     }
 
     private void HandleSpawn(JsonElement data)
@@ -94,7 +102,7 @@ public class SocketEventProcessor
         var mobId = id.TryGetProperty("mobId", out var m) ? m.GetString() ?? "" : "";
         var worldId = id.TryGetProperty("worldId", out var w) ? w.GetString() ?? "" : "";
 
-        if (!IsOurDatacenter(worldId)) return;
+        if (!IsInHomeRegion(worldId)) return;
         if (!_gameData.Mobs.ContainsKey(mobId)) return;
         var zoneId2 = payload.TryGetProperty("zoneId2", out var z2) ? z2.GetString() : null;
 
@@ -146,7 +154,7 @@ public class SocketEventProcessor
         var mobId = id.TryGetProperty("mobId", out var m) ? m.GetString() ?? "" : "";
         var worldId = id.TryGetProperty("worldId", out var w) ? w.GetString() ?? "" : "";
 
-        if (!IsOurDatacenter(worldId)) return;
+        if (!IsInHomeRegion(worldId)) return;
         if (!_gameData.Mobs.ContainsKey(mobId)) return;
 
         var key = SpawnKey(mobId, worldId);
@@ -171,7 +179,7 @@ public class SocketEventProcessor
 
         var mobId = id.TryGetProperty("mobId", out var m) ? m.GetString() ?? "" : "";
         var worldId = id.TryGetProperty("worldId", out var w) ? w.GetString() ?? "" : "";
-        if (!IsOurDatacenter(worldId)) return;
+        if (!IsInHomeRegion(worldId)) return;
         if (!_gameData.Mobs.ContainsKey(mobId)) return;
         var phaseNum = id.TryGetProperty("phaseNum", out var pn) ? pn.GetInt32() : 0;
 
@@ -201,7 +209,7 @@ public class SocketEventProcessor
         var mobId = id.TryGetProperty("mobId", out var m) ? m.GetString() ?? "" : "";
         var worldId = id.TryGetProperty("worldId", out var w) ? w.GetString() ?? "" : "";
 
-        if (!IsOurDatacenter(worldId)) return;
+        if (!IsInHomeRegion(worldId)) return;
         if (!_gameData.Mobs.ContainsKey(mobId)) return;
 
         var phaseNum = id.TryGetProperty("phaseNum", out var pn) ? pn.GetInt32() : 0;
@@ -256,7 +264,7 @@ public class SocketEventProcessor
 
         var mobId = id.TryGetProperty("mobId", out var m) ? m.GetString() ?? "" : "";
         var worldId = id.TryGetProperty("worldId", out var w) ? w.GetString() ?? "" : "";
-        if (!IsOurDatacenter(worldId)) return;
+        if (!IsInHomeRegion(worldId)) return;
         if (!_gameData.Mobs.ContainsKey(mobId)) return;
 
         var report = new SpawnReport(
@@ -284,7 +292,7 @@ public class SocketEventProcessor
         var mobId = id.TryGetProperty("mobId", out var m) ? m.GetString() ?? "" : "";
         var worldId = id.TryGetProperty("worldId", out var w) ? w.GetString() ?? "" : "";
 
-        if (!IsOurDatacenter(worldId)) return;
+        if (!IsInHomeRegion(worldId)) return;
         if (!_gameData.Mobs.ContainsKey(mobId)) return;
 
         int? zonePoiId = payload.TryGetProperty("zonePoiId", out var pid) ? pid.GetInt32() : null;
