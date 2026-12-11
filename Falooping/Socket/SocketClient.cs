@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Text.Json;
 using Falooping.Processing;
@@ -9,6 +10,8 @@ namespace Falooping.Socket;
 public class SocketClient : IDisposable
 {
     private const string BaseUrl = "https://faloop.app";
+    private const string SocketNamespace = "/legacy";
+    private const string SocketPath = "/messaging/socket.io/";
     private readonly SocketEventProcessor _processor;
     private SocketIO? _socket;
     private TaskCompletionSource? _closeTcs;
@@ -29,12 +32,17 @@ public class SocketClient : IDisposable
 
         _closeTcs = new TaskCompletionSource();
 
-        _socket = new SocketIO(new Uri(BaseUrl), new SocketIOOptions
+        _socket = new SocketIO(new Uri($"{BaseUrl}{SocketNamespace}"), new SocketIOOptions
         {
-            Path = "/comms/socket.io",
+            Path = SocketPath,
             EIO = SocketIOClient.Common.EngineIO.V4,
-            Auth = new{ sessionid = sessionId },
+            Auth = new { sessionid = sessionId },
             Reconnection = false,
+            ExtraHeaders = new Dictionary<string, string>
+            {
+                ["Origin"] = BaseUrl,
+                ["Referer"] = $"{BaseUrl}/",
+            },
         });
 
         _socket.OnDisconnected += (_, reason) =>
